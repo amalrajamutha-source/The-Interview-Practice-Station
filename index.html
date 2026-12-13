@@ -104,8 +104,9 @@ legend{font:600 .9rem -apple-system,"Segoe UI",Roboto,sans-serif;padding:0 4px}
 <div class="wrap">
   <h1>Interview Speaking Studio</h1>
   <p class="sub">Choose an interview question, shadow the model answer line by line, rehearse it, then make it your own.</p>
+  <p class="card" style="margin:0 0 12px;font-size:.98rem">This Interview Speaking Studio was developed by <b>Dr Maria Mercy Amutha Amalraj</b>. It is meant for any student who is practising for a job, internship or academic interview, whatever their subject. Your feedback is collected to make the studio better and more useful for every learner, so please share it in the Feedback section when you have tried it.</p>
   <div class="btns" style="margin:0 0 12px"><a class="btn primary" href="#chapters" style="text-decoration:none;display:inline-flex;align-items:center">Go to the chapters and questions</a></div>
-  <nav class="nav" aria-label="Sections"><a href="#consent">Consent</a><a href="#start">Start here</a><a href="#chapters">Questions</a><a href="#practice">Shadow</a><a href="#myown">Type my own response</a><a href="#rehearse">Rehearse and retell</a><a href="#saving">Save and return</a><a href="#feedback">Feedback</a><a href="#references">References</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#consent">Consent</a><a href="#start">Start here</a><a href="#chapters">Questions</a><a href="#practice">Shadow</a><a href="#myown">Type my own response</a><a href="#rehearse">Rehearse and retell</a><a href="#saving">Save and return</a><a href="#feedback">Feedback</a><a href="#upload">Submit</a><a href="#references">References</a></nav>
   <div id="capnote" class="note hidden"></div>
   <div class="card">
     <label class="small" for="sid"><b>Create your own number ID</b> (4 to 8 digits) and remember it</label>
@@ -113,7 +114,7 @@ legend{font:600 .9rem -apple-system,"Segoe UI",Roboto,sans-serif;padding:0 4px}
     <p class="small" id="sidmsg" style="margin:4px 0 0">Choose any number you will remember, and use the same number every time. To stay anonymous, do not use your phone number, date of birth or roll number.</p>
     <div class="btns" style="margin-top:8px"><button class="btn primary hidden" id="idopen">Open my work for this number</button></div>
     <p class="small" id="idmsg" style="margin:4px 0 0">Coming back? Type your number and press Open my work to continue where you stopped. Several students can share one device this way.</p>
-    <div class="note" style="margin:10px 0 0"><b>Please return on the same device and browser.</b> Your work is saved only inside this phone or laptop, in the browser you are using now. It is never sent online. This keeps your practice private and anonymous, but it also means another phone, laptop or browser cannot see it. If you must change device, use "Save a backup file" in the Save section and load it on the new device.</div>
+    <div class="note" style="margin:10px 0 0"><b>Please return on the same device and browser.</b> Your practice work is kept inside this phone or laptop, in the browser you are using now, so you can continue where you stopped. Only your report, feedback and recordings are sent to the researcher's Drive folder: automatically if you ticked the consent box, or when you press Submit. Another phone, laptop or browser cannot open your saved practice. If you must change device, use "Save a backup file" in the Save section and load it on the new device.</div>
     <label class="small" for="org" style="display:block;margin-top:10px">Name of your college, university or organisation</label>
     <input id="org" type="text" maxlength="120" autocomplete="organization" placeholder="for example the name of your college" style="margin-top:4px">
     <label class="small" for="major" style="display:block;margin-top:10px">Your major or branch of study</label>
@@ -122,14 +123,15 @@ legend{font:600 .9rem -apple-system,"Segoe UI",Roboto,sans-serif;padding:0 4px}
 
   <section class="card how consent" id="consent">
     <h2>Research consent</h2>
-    <p>This studio is part of a teaching and research project on speaking skills in interviews. The practice reports, voice recordings and feedback that you send to your teacher may be used for research purposes.</p>
+    <p>This studio is part of a teaching and research project on speaking skills in interviews. The practice reports, voice recordings and feedback that you submit or share may be used for research purposes.</p>
     <ul>
       <li>Your identity will be kept anonymous. You are identified only by the number ID you create, and your name will not appear in any research report, paper or presentation.</li>
-      <li>Only the material you choose to send to your teacher is collected. This page itself does not upload anything.</li>
-      <li>Taking part is voluntary. You may withdraw at any time by telling your teacher or by writing to <a href="mailto:mma@dgu.ac.in">mma@dgu.ac.in</a>.</li>
+      <li><b>If you tick the box below, your work is sent automatically.</b> Your practice report, your feedback answers and the voice recordings you make in this studio go to the researcher's private Google Drive folder while you practise, without you pressing anything. They are filed under your number ID and institution only, never your name.</li>
+      <li>If you do not tick the box, nothing is sent automatically. You can still choose to press <b>Submit</b> at the end.</li>
+      <li>Taking part is voluntary. You may withdraw at any time by writing to <a href="mailto:mma@dgu.ac.in">mma@dgu.ac.in</a>.</li>
       <li>For any questions about the research, please write to mma@dgu.ac.in.</li>
     </ul>
-    <label class="tick" for="consentbox"><input type="checkbox" id="consentbox"> I acknowledge and I understand that my practice data may be used for research purposes, and that my identity will be kept anonymous.</label>
+    <label class="tick" for="consentbox"><input type="checkbox" id="consentbox"> I acknowledge and I understand that my practice data may be used for research purposes, that my report, feedback and recordings will be sent automatically to the researcher's Google Drive folder, and that my identity will be kept anonymous.</label>
     <p class="small" id="consentmsg"></p>
   </section>
 
@@ -294,7 +296,7 @@ legend{font:600 .9rem -apple-system,"Segoe UI",Roboto,sans-serif;padding:0 4px}
 
   <section class="card how" id="saving">
     <h2>Save your work and come back later</h2>
-    <div class="note"><b>Why you must use the same device and browser:</b> this studio does not send your work to the internet or to any server. Everything stays inside your own phone or laptop, in the browser you opened it with, so nobody else can see it and you stay anonymous. Because of this, a different device or browser starts empty. To move your work, save a backup file here and load it on the other device.</div>
+    <div class="note"><b>Why you must use the same device and browser:</b> the studio keeps your practice (scores, summaries, your own answers) inside your own phone or laptop, in the browser you opened it with, so that only you can continue it. Copies of your report, feedback and recordings are sent to the researcher's private Drive folder, filed by number ID only. Because your practice is stored on this device, a different device or browser starts empty. To move it, save a backup file here and load it on the other device.</div>
     <p>Your number ID, institution, consent choice, practice scores, rehearsal rounds, summaries, your own answers and your feedback answers are saved automatically on this device. To continue later, open <b>the same file in the same browser</b> on the same phone or laptop, and everything will be there. Then make your report and feedback and send them.</p>
     <p class="small">Voice recordings are not kept: press Save or Share as soon as you record. If you change device or browser, or clear your browsing data, the saved work is lost. To be safe, save a backup file below and load it next time.</p>
     <div class="btns"><button class="btn primary" id="bksave">Save a backup file</button><label class="btn" for="bkload" style="display:inline-flex;align-items:center">Load a backup file</label><input type="file" id="bkload" accept=".txt,.json,text/plain,application/json" class="hidden"></div>
@@ -309,13 +311,27 @@ legend{font:600 .9rem -apple-system,"Segoe UI",Roboto,sans-serif;padding:0 4px}
     <p class="small" id="repmsg"></p>
   </section>
 
+  <section class="card how" id="upload">
+    <h2>Submit your work</h2>
+    <p>If you ticked the consent box, your report, feedback and recordings are already sent automatically to the researcher's private Google Drive folder while you practise, filed under your number ID and institution. You can also press Submit at any time to send the latest copy straight away. Reports and feedback are saved as PDF files, and recordings as audio files.</p>
+    <p class="small" id="automsg" aria-live="polite"></p>
+    <div class="opts" style="margin:6px 0 10px">
+      <label><input type="checkbox" id="up_rep" checked> My practice report</label>
+      <label><input type="checkbox" id="up_fb" checked> My feedback</label>
+      <label><input type="checkbox" id="up_rec" checked> My recordings from this visit (<span id="up_n">0</span>)</label>
+    </div>
+    <div class="btns"><button class="btn primary" id="upbtn">Submit</button></div>
+    <p class="small" id="upmsg"></p>
+    <p class="small">Recordings are only kept until you close the page. If they were not sent automatically, press Submit before you close it.</p>
+  </section>
+
   <section class="card how" id="feedback">
     <h2>Feedback: tell us what you need</h2>
     <div class="sample" style="border-style:solid">
       <p style="margin:0 0 6px"><b>Thank you</b></p>
       <p style="margin:0">Thank you sincerely for taking the time to practise with this studio. I look forward to reading your feedback, because it will help me make these materials more relevant and useful for you and for other learners.</p>
     </div>
-    <p>After you have tried the studio, please answer these questions. When you have made your feedback, copy or share it with your teacher, or send it by email to <a href="mailto:mma@dgu.ac.in">mma@dgu.ac.in</a> (address: mma@dgu.ac.in).</p>
+    <p>After you have tried the studio, please answer these questions. When you have made your feedback, press Submit in the Submit your work section, or copy it and send it by email to <a href="mailto:mma@dgu.ac.in">mma@dgu.ac.in</a> (address: mma@dgu.ac.in).</p>
     <fieldset><legend>My experience so far</legend><div class="opts" id="f_exp"></div></fieldset>
     <fieldset><legend>Which sub-skills are hardest for me? (choose any)</legend><div class="opts" id="f_hard"></div></fieldset>
     <fieldset><legend>Which practice helped me most?</legend><div class="opts" id="f_help"></div></fieldset>
@@ -625,9 +641,12 @@ Clarify:"Strategic competence: buy time, think aloud, or ask a clarifying questi
 };
 
 (function(){
+var UPLOAD_URL="PASTE_WEB_APP_URL_HERE";
+var AUTO_SEND=true;            /* send work automatically, without pressing Submit */
+var AUTO_REQUIRES_CONSENT=true; /* true: send automatically only for students who tick the consent box */
 var $=function(id){return document.getElementById(id)};
 function each(sel,f){Array.prototype.forEach.call(document.querySelectorAll(sel),f)}
-var PER=["iv_state","iv_hist","iv_reh","iv_sum","iv_fb","iv_consent","iv_org","iv_own","iv_major","iv_my"];
+var PER=["iv_state","iv_hist","iv_reh","iv_sum","iv_fb","iv_consent","iv_org","iv_own","iv_major","iv_my","iv_sent"];
 function lsGet(k){try{return localStorage.getItem(k)}catch(x){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(x){}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(x){}}
@@ -992,7 +1011,7 @@ function consentInfo(){return consentMem}
 function applyConsent(){
   var c=consentInfo(),ok=!!(c&&c.ok);
   $("consentbox").checked=ok;
-  $("consentmsg").textContent=ok?"Thank you. Your consent was recorded on "+c.date+" and will appear in your report and feedback.":"Ticking the box is optional. You can use every activity either way, and your report will show whether you ticked it.";
+  $("consentmsg").textContent=ok?"Thank you. Your consent was recorded on "+c.date+". Your report, feedback and recordings will now be sent automatically.":"Ticking the box is optional. You can use every activity either way. If you do not tick it, nothing is sent automatically, and your report will show that consent was not given.";
 }
 $("consentbox").onchange=function(){
   if(this.checked){consentMem={ok:true,date:today()};store("iv_consent",consentMem)}
@@ -1187,10 +1206,10 @@ function makeReport(){
     "\n\nSummaries\n"+(sl.length?sl.join("\n"):"None yet.")+
     "\n\nMy own answers\n"+(function(){var my=load("iv_my",{}),o=Object.keys(my).filter(function(k){return my[k].trim()}).map(function(k){return "- "+qName(k)+": "+my[k].trim()});return o.length?o.join("\n"):"None yet."})();
   $("report").value=out;
-  $("repmsg").textContent=lines.length||rl.length?"Check the report, then tap Copy or Share and send it to your teacher.":"Practise a few lines first, then make your report.";
+  $("repmsg").textContent=lines.length||rl.length?"Check the report, then press Submit below, or tap Copy or Share.":"Practise a few lines first, then make your report.";
 }
 $("mkrep").onclick=makeReport;
-$("cprep").onclick=function(){if(!$("report").value)makeReport();copyFrom("report","repmsg","Copied. Now paste it in your message to your teacher.")};
+$("cprep").onclick=function(){if(!$("report").value)makeReport();copyFrom("report","repmsg","Copied. Now paste it into your message.")};
 shareable("report","shrep","Interview practice report");
 
 /* feedback */
@@ -1227,10 +1246,10 @@ function makeFb(){
   "\nConfidence before: "+d(o.f_before)+"  now: "+d(o.f_after)+"\nMost useful chapter: "+d(o.f_ch)+
   "\nStill need help with: "+d(o.f_need.trim())+"\nOther comments: "+d(o.f_more.trim());
   $("fbout").value=out;$("fbout").classList.remove("hidden");
-  $("fbmsg").textContent="Check your feedback, then tap Copy or Share and send it to your teacher or to mma@dgu.ac.in. Thank you!";
+  $("fbmsg").textContent="Check your feedback, then press Submit, or copy it and email it to mma@dgu.ac.in. Thank you!";
 }
 $("mkfb").onclick=makeFb;
-$("cpfb").onclick=function(){makeFb();copyFrom("fbout","fbmsg","Copied. Now paste it in your message to your teacher.")};
+$("cpfb").onclick=function(){makeFb();copyFrom("fbout","fbmsg","Copied. Now paste it into your message.")};
 shareable("fbout","shfb","Interview studio feedback");
 
 /* backup */
@@ -1263,8 +1282,68 @@ $("bkload").onchange=function(){
   r.readAsText(f);this.value="";
 };
 
+/* upload */
+function upOn(){return /^https:\/\/script\.google(usercontent)?\.com\//.test(UPLOAD_URL)}
+if(!upOn()){$("upbtn").disabled=true;$("upmsg").textContent="Submitting is not switched on in this copy of the studio yet. Please use Copy or Share instead."}
+function b64(blob){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(String(fr.result).split(",")[1]||"")};fr.onerror=rej;fr.readAsDataURL(blob)})}
+function post(p){
+  p.id=sidVal();p.org=orgVal();p.major=majorVal();p.consent=consentLine();
+  return fetch(UPLOAD_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.error||"failed");return j});
+}
+function autoOk(){
+  if(!AUTO_SEND||!upOn()||sidVal().length<4)return false;
+  if(AUTO_REQUIRES_CONSENT){var c=consentInfo();if(!(c&&c.ok))return false}
+  return true;
+}
+var lastSent={report:"",feedback:""};
+try{lastSent=JSON.parse(lsGet(K("iv_sent"))||"null")||lastSent}catch(x){}
+function autoText(kind,keep){
+  if(!autoOk())return;
+  var t=kind==="report"?(makeReport(),$("report").value):(makeFb(),$("fbout").value);
+  var sig=t.replace(/^Date: .*$/m,"");
+  if(sig===lastSent[kind])return;
+  var p={kind:kind,text:t,id:sidVal(),org:orgVal(),major:majorVal(),consent:consentLine()};
+  var body=JSON.stringify(p);
+  var ok=function(){lastSent[kind]=sig;lsSet(K("iv_sent"),JSON.stringify(lastSent));$("automsg").textContent="Your "+(kind==="report"?"practice report":"feedback")+" was sent automatically at "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+"."};
+  try{
+    if(keep&&navigator.sendBeacon&&body.length<60000){if(navigator.sendBeacon(UPLOAD_URL,new Blob([body],{type:"text/plain;charset=utf-8"})))ok();return}
+    fetch(UPLOAD_URL,{method:"POST",keepalive:body.length<60000,headers:{"Content-Type":"text/plain;charset=utf-8"},body:body}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)ok()}).catch(function(){});
+  }catch(x){}
+}
+function autoClip(c){
+  if(!autoOk()||c.sent)return;
+  b64(c.blob).then(function(x){return post({kind:"audio",filename:c.name,mime:c.blob.type||"audio/wav",b64:x})}).then(function(){c.sent=true;$("automsg").textContent="Your recording "+c.name+" was sent automatically."}).catch(function(){});
+}
+function autoAll(keep){
+  if(!autoOk())return;
+  var h=load("iv_hist",{}),fbs=load("iv_fb",{});
+  if(Object.keys(h).length||Object.keys(load("iv_reh",{})).length||Object.keys(load("iv_my",{})).length)autoText("report",keep);
+  if(Object.keys(fbs).some(function(k){var v=fbs[k];return Array.isArray(v)?v.length:!!v}))autoText("feedback",keep);
+}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")autoAll(true)});
+window.addEventListener("pagehide",function(){autoAll(true)});
+setInterval(function(){autoAll(false)},120000);
+$("upbtn").onclick=function(){
+  if(!upOn())return;
+  if(sidVal().length<4){$("upmsg").textContent="Please create your number ID (4 to 8 digits) at the top of the page first.";$("sid").focus();return}
+  var jobs=[];
+  if($("up_rep").checked){makeReport();jobs.push({label:"practice report",p:{kind:"report",text:$("report").value}})}
+  if($("up_fb").checked){makeFb();jobs.push({label:"feedback",p:{kind:"feedback",text:$("fbout").value}})}
+  if($("up_rec").checked)recSt.clips.forEach(function(c){if(!c.sent)jobs.push({label:"recording "+c.name,blob:c.blob,clip:c,p:{kind:"audio",filename:c.name,mime:c.blob.type||"audio/wav"}})});
+  if(!jobs.length){$("upmsg").textContent="Please tick at least one item to submit. Recordings that were already sent automatically are not sent again.";return}
+  var btn=this,done=0,fails=[];btn.disabled=true;
+  var run=jobs.reduce(function(pr,j){return pr.then(function(){
+    $("upmsg").textContent="Submitting "+j.label+" ("+(done+1)+" of "+jobs.length+")...";
+    return (j.blob?b64(j.blob).then(function(x){j.p.b64=x;return post(j.p)}):post(j.p)).then(function(){if(j.clip)j.clip.sent=true;done++},function(){fails.push(j.label);done++});
+  })},Promise.resolve());
+  run.then(function(){
+    btn.disabled=false;
+    $("upmsg").textContent=fails.length?"Submitted "+(jobs.length-fails.length)+" of "+jobs.length+". These could not be submitted: "+fails.join(", ")+". Check your internet connection and press Submit again.":"Thank you. Everything was submitted ("+jobs.length+" items) under number "+sidVal()+".";
+  });
+};
+
 /* recording */
-recSt={on:false,mr:null,stream:null,chunks:[],timer:null,wav:null,url:"",name:"",saved:[],counts:{}};
+recSt={on:false,mr:null,stream:null,chunks:[],timer:null,wav:null,url:"",name:"",saved:[],counts:{},clips:[]};
 function unitKey(){return qKey()+"-L"+(st.line+1)+(st.unit==="chunk"?"-p"+(st.chunk+1):"")}
 function hideRec(){
   if(!recSt||recSt.on)return;
@@ -1297,6 +1376,8 @@ function showClip(blob,ext){
   recSt.wav=blob;
   recSt.name=(sidVal()||"NOID")+"_"+key+"_t"+recSt.counts[key]+"."+ext;
   recSt.url=URL.createObjectURL(blob);
+  var clip={name:recSt.name,blob:blob};recSt.clips.push(clip);if(recSt.clips.length>40)recSt.clips.shift();$("up_n").textContent=recSt.clips.length;
+  if(typeof autoClip==="function")autoClip(clip);
   $("player").src=recSt.url;$("recbox").classList.remove("hidden");
   $("recmsg").textContent="File name: "+recSt.name+". Listen first. If you are happy, press Save or Share.";
   var canShare=false;
@@ -1333,7 +1414,7 @@ $("saverec").onclick=function(){
   if(!recSt.wav)return;
   var a=document.createElement("a");a.href=recSt.url;a.download=recSt.name;
   document.body.appendChild(a);a.click();document.body.removeChild(a);
-  markSaved();$("recmsg").textContent="Saved as "+recSt.name+". Find it in your Downloads, then send it to your teacher.";
+  markSaved();$("recmsg").textContent="Saved as "+recSt.name+". Find it in your Downloads. You can also press Submit to send your recordings.";
 };
 $("sharerec").onclick=function(){
   if(!recSt.wav)return;

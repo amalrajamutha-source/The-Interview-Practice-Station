@@ -759,7 +759,7 @@ end:"Thank you for your time. This practice interview is now complete. Your feed
 };
 
 (function(){
-var UPLOAD_URL="https://script.google.com/macros/s/AKfycbwYVXmtZdmDlRM5pbTuu-6m8m61DQTyUt021cB80NcCpno4qgfMUH3Z4QDW09poIB0_2Q/exec";
+var UPLOAD_URL="https://script.google.com/macros/s/AKfycbx6M7ExBJTr34i5pJhGnzuyXXFSKSl7ekyzP3URMUtS7KeNjJKzwBLKOX1WTAn-2oCpSg/exec";
 var AUTO_SEND=true;            /* send work automatically, without pressing Submit */
 var AUTO_REQUIRES_CONSENT=true; /* true: send automatically only for students who tick the consent box */
 var $=function(id){return document.getElementById(id)};
@@ -1034,7 +1034,7 @@ function applyView(){
   $("feedback").classList.toggle("hidden",!fb);
   $("aimock").classList.toggle("hidden",fb||!CH[st.ch]||CH[st.ch].n!==13);
 }
-function openFb(){st.view="fb";renderTabs();$("chapters").scrollIntoView({behavior:"smooth",block:"start"})}
+window.stationExitFb=function(){if(st.view==="fb"){st.view="ch";saveState();renderTabs()}};function openFb(){st.view="fb";renderTabs();$("chapters").scrollIntoView({behavior:"smooth",block:"start"})}
 function xbox(el,o){el.textContent="";el.classList.toggle("hidden",!o);if(!o)return;var b=document.createElement("b");b.textContent=o.t;el.appendChild(b);
   var parts=o.x.split(/\s*\(\d+\)\s*/);
   if(parts.length<3){el.appendChild(document.createTextNode(o.x));return}
@@ -1614,7 +1614,7 @@ function upOn(){return /^https:\/\/script\.google(usercontent)?\.com\//.test(UPL
 if(!upOn()){$("upbtn").disabled=true;$("upmsg").textContent="Submitting is not switched on in this copy of the station yet. Please use Copy or Share instead."}
 function b64(blob){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(String(fr.result).split(",")[1]||"")};fr.onerror=rej;fr.readAsDataURL(blob)})}
 function post(p){
-  p.id=sidVal();p.org=orgVal();p.major=majorVal();p.consent=consentLine();p.studio="interview";
+  p.id=sidVal();p.org=orgVal();p.major=majorVal();p.consent=consentLine();p.studio="interview";p.station=/Presentation/.test(document.title)?"presentation":"interview";
   return fetch(UPLOAD_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.error||"failed");return j});
 }
 function autoOk(){
@@ -3464,6 +3464,68 @@ $("csbtn").onclick=function(){
 };
 
 
+})();
+</script>
+<script>
+/* One section at a time: the top row of buttons and Back/Next switch pages instead of scrolling one long page. */
+(function(){
+  var wrap=document.querySelector("#howto")&&document.querySelector("#howto").parentElement,nav=document.querySelector("nav.nav");
+  if(!wrap||!nav)return;
+  var links=[].slice.call(nav.querySelectorAll('a[href^="#"]')),pages=[],byId={};
+  links.forEach(function(a){var id=a.getAttribute("href").slice(1);if(id==="feedback")return;var p={id:id,label:a.textContent.trim(),a:a,els:[]};pages.push(p);byId[id]=p});
+  var cur=null,started=false;
+  [].slice.call(wrap.children).forEach(function(el){
+    if(el===nav){started=true;return}
+    if(!started||el.tagName==="SCRIPT"||el.id==="capnote")return;
+    var p=byId[el.id];
+    if(el.querySelector&&el.querySelector("#sid"))p=byId.consent||p;
+    else if(el.querySelector&&el.querySelector("#mkrep"))p=byId.upload||p;
+    if(el.id==="feedback")p=byId.chapters||cur;
+    if(p)cur=p;
+    if(cur){cur.els.push(el);el.setAttribute("data-pg",cur.id)}
+  });
+  if(pages.length<2)return;
+  var css=document.createElement("style");
+  css.textContent=".pgoff{display:none!important}.nav{position:sticky;top:0;z-index:20;background:var(--bg);padding:6px 0}.nav a.pgon{background:var(--acc);color:var(--onacc,#fff);border-color:var(--acc);font-weight:600}.pgbar{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:14px 0 30px;flex-wrap:wrap}.pgbar button{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.pgbar button.pgnext{background:var(--acc);color:var(--onacc,#fff);border-color:var(--acc);font-weight:600}.pgbar .pgpos{color:var(--mute);font-size:.9rem}";
+  document.head.appendChild(css);
+  var bar=document.createElement("div");bar.className="pgbar";
+  var back=document.createElement("button");back.type="button";
+  var pos=document.createElement("span");pos.className="pgpos";
+  var next=document.createElement("button");next.type="button";next.className="pgnext";
+  bar.appendChild(back);bar.appendChild(pos);bar.appendChild(next);
+  var last=pages[pages.length-1].els;(last[last.length-1]||wrap.lastElementChild).insertAdjacentElement("afterend",bar);
+  var shown=null,KEY=(/Presentation/.test(document.title)?"ps":"iv")+"_page";
+  function idx(p){return pages.indexOf(p)}
+  function show(p,opt){
+    opt=opt||{};if(!p)return;
+    if(p.id!=="chapters"&&window.stationExitFb&&p.els.some(function(e){return e.classList.contains("chview")}))window.stationExitFb();
+    pages.forEach(function(q){q.els.forEach(function(e){e.classList.toggle("pgoff",q!==p)});q.a.classList.toggle("pgon",q===p);if(q===p)q.a.setAttribute("aria-current","page");else q.a.removeAttribute("aria-current")});
+    shown=p;var i=idx(p);
+    back.style.visibility=i>0?"visible":"hidden";back.textContent=i>0?"\u2190 Back: "+pages[i-1].label:"";
+    next.style.visibility=i<pages.length-1?"visible":"hidden";next.textContent=i<pages.length-1?"Next: "+pages[i+1].label+" \u2192":"";
+    pos.textContent="Section "+(i+1)+" of "+pages.length;
+    try{localStorage.setItem(KEY,p.id)}catch(x){}
+    try{history.replaceState(null,"","#"+p.id)}catch(x){}
+    try{nav.scrollLeft=Math.max(0,p.a.offsetLeft-nav.clientWidth/2+p.a.offsetWidth/2)}catch(x){}
+    if(!opt.noscroll){var top=nav.getBoundingClientRect().top+window.pageYOffset;if(window.pageYOffset>top)window.scrollTo(0,top)}
+  }
+  function pageOf(el){while(el&&el!==document.body){if(el.getAttribute&&el.getAttribute("data-pg"))return byId[el.getAttribute("data-pg")];el=el.parentElement}return null}
+  var siv=Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView=function(){var p=pageOf(this);if(p&&p!==shown)show(p,{noscroll:true});return siv.apply(this,arguments)};
+  back.onclick=function(){var i=idx(shown);if(i>0)show(pages[i-1])};
+  next.onclick=function(){var i=idx(shown);if(i<pages.length-1)show(pages[i+1])};
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+    var id=a.getAttribute("href").slice(1);if(!id)return;
+    if(id==="feedback"){show(byId.chapters,{noscroll:true});return}
+    var t=document.getElementById(id),p=byId[id]||pageOf(t);if(!p)return;
+    e.preventDefault();show(p);if(t&&!byId[id])siv.call(t,{block:"start"});
+  },true);
+  var start=null,h=(location.hash||"").slice(1);
+  if(h)start=byId[h]||pageOf(document.getElementById(h));
+  if(!start){var seen=null;try{seen=localStorage.getItem(KEY)}catch(x){}start=byId[seen]||null}
+  if(!start){var d=document.getElementById("howtod");start=(d&&d.open)?byId.howto:(byId.chapters||pages[0])}
+  show(start,{noscroll:true});
 })();
 </script>
 </body>

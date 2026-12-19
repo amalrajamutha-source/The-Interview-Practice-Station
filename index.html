@@ -145,6 +145,7 @@ canvas#cv{width:100%;height:auto;margin-top:10px;border:1px solid var(--line);bo
 .chip.sok{border-color:var(--ok);color:var(--ok)}.chip.sweak{border-color:var(--miss);color:var(--miss)}
 .drillbox{border:1px dashed var(--acc);border-radius:10px;padding:8px;margin-top:6px}
 .dgood{color:var(--ok)}.dbad{color:var(--miss)}
+.recpanel{border:1px solid var(--line,#ccc);border-radius:10px;padding:8px 10px;margin:8px 0}.recpanel.on{border-color:#d33}.reclab{font-weight:700;margin-bottom:6px}.recpanel.on .reclab{color:#c62828}.recbar{height:12px;border-radius:6px;background:rgba(127,127,127,.18);overflow:hidden}.recfill{height:100%;width:0;background:#2e9d4f;transition:width .08s linear}
 .cstab td,.cstab th{white-space:nowrap}
 canvas#cv{height:auto;background:var(--card);touch-action:pan-y}
 #vr{position:relative}
@@ -169,7 +170,7 @@ canvas#cv{height:auto;background:var(--card);touch-action:pan-y}
   <h1>Interview Practice Station</h1>
   <p class="sub">Choose an interview question, shadow the model answer line by line, rehearse it, then make it your own.</p>
   <p class="card" style="margin:0 0 12px;font-size:.98rem">This Interview Practice Station was developed by <b>Dr Maria Mercy Amutha Amalraj</b>. It is meant for any student who is practising for a job, internship or academic interview, whatever their subject. Your feedback is collected to make the station better and more useful for every learner, so please share it in the Feedback section when you have tried it.</p>
-  <p class="small" id="version" style="margin:-4px 0 12px;text-align:right">Version 3.2 (18 Dec 2026): shadow drills, every shadowing recording saved and sent; renamed Interview Practice Station, step-by-step instructions; consonant warm-up, voice range, tone groups with tonic syllables and five tones, planned pauses, word timing, stress and tonic checks, rise labels, shadowing delay, drills, automatic marking, before and after test, class summary</p>
+  <p class="small" id="version" style="margin:-4px 0 12px;text-align:right">Version 3.3 (19 Dec 2026): the shadow drill now waits for you to start each try and shows a red Recording box with a microphone level bar. Version 3.2 (18 Dec 2026): shadow drills, every shadowing recording saved and sent; renamed Interview Practice Station, step-by-step instructions; consonant warm-up, voice range, tone groups with tonic syllables and five tones, planned pauses, word timing, stress and tonic checks, rise labels, shadowing delay, drills, automatic marking, before and after test, class summary</p>
   <div class="btns" style="margin:0 0 12px"><a class="btn primary" href="#chapters" style="text-decoration:none;display:inline-flex;align-items:center">Go to the chapters and questions</a></div>
   <nav class="nav" aria-label="Sections"><a href="#howto">How to use</a><a href="#consent">Consent</a><a href="#start">Start here</a><a href="#range">My voice range</a><a href="#chapters">Questions</a><a href="#practice">Shadow</a><a href="#myown">Type my own response</a><a href="#takes">My recordings</a><a href="#rehearse">Rehearse and retell</a><a href="#pilot">Before and after test</a><a href="#saving">Save and return</a><a href="#feedback">Feedback</a><a href="#upload">Submit</a><a href="#classsum">For the teacher</a></nav>
   <div id="capnote" class="note hidden"></div>
@@ -213,9 +214,9 @@ canvas#cv{height:auto;background:var(--card);touch-action:pan-y}
 <h3>Step 5. Practise the model answer, one line at a time</h3>
 <ol>
 <li><b>Listen.</b> Press <b>Listen</b> and follow the words with your eyes.</li>
-<li><b>Shadow.</b> Press <b>Listen</b> again and speak along with the voice, quietly and a little behind it, like an echo. With headphones on, press <b>Shadow with the model</b> to see how closely you followed. Every shadowing recording is saved under <b>My saved recordings</b> and sent with your work.</li>
+<li><b>Shadow.</b> Press <b>Listen and record (shadow)</b> (headphones are best). The model voice plays and your voice is recorded at the same time: speak along with it in a clear voice, a little behind it, like an echo. You then see how closely you followed. Every shadowing recording is saved under <b>My saved recordings</b> and sent with your work.</li>
 <li><b>Speak alone.</b> Press <b>Speak</b>, say the line yourself, then press <b>Stop</b>. Green words were heard clearly. Red words need another listen.</li>
-<li><b>Get feedback.</b> Press <b>Record and rate my voice</b>, say the line, then press <b>Stop</b>. Look at your score and the list of <b>Moments to practise</b>; the most important one is at the top. Press <b>Model, then me</b> to hear the model and then yourself at the same point. Press <b>Shadow drill</b>, keep your headphones on, and speak along with the model on that small part. Each try is checked and saved, up to five tries, until you get it right.</li>
+<li><b>Get feedback.</b> Press <b>Record and rate my voice</b>, say the line, then press <b>Stop</b>. Look at your score and the list of <b>Moments to practise</b>; the most important one is at the top. Press <b>Model, then me</b> to hear the model and then yourself at the same point. Press <b>Shadow drill</b>, keep your headphones on, then press <b>Start try 1</b>. A red <b>Recording</b> box appears and the model says that small part: speak along with it out loud, a moment behind. The green bar shows that the microphone hears you. Each try is checked and saved. Press <b>Start try 2</b> when you are ready, and so on, up to five tries, until you get it right.</li>
 <li><b>Move on.</b> Press <b>Next</b> for the next line. If a line is too long, choose <b>Short chunks</b>.</li>
 </ol>
 <h3>Step 6. Rehearse the whole answer</h3>
@@ -301,7 +302,7 @@ canvas#cv{height:auto;background:var(--card);touch-action:pan-y}
     <details id="startd"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><h2 style="margin:0">Start here: how this station works, with a worked sample <span class="small" style="font-weight:400">(tap to open or close)</span></h2></summary>
     <p>Start with the <b>Warm-up</b> tab: a few minutes of clear consonants (p and b, t and d, w and v, th, s and sh and more) prepares your lips, tongue and breath. Each tab after it is one chapter of an interview guide. Every chapter has a few typical questions and one model answer for each. You will practise each answer in four stages.</p>
     <div class="grid2">
-      <div class="box"><b>1. Shadowing</b>Listen to the model voice and speak along with it, quietly and a moment behind, line by line. Then say the line alone and check which words matched.</div>
+      <div class="box"><b>1. Shadowing</b>Listen to the model voice and speak along with it in a clear voice, a moment behind, line by line. Then say the line alone and check which words matched.</div>
       <div class="box"><b>2. Rehearsal and task repetition</b>Say the whole answer three times. Each round gives you less support: the marked text, then key words only, then the question alone. Try to be smoother each time.</div>
       <div class="box"><b>3. Retelling and summarising</b>Retell the answer to a partner in your own words and sum it up in one or two sentences.</div>
       <div class="box"><b>4. Make it your own</b>Write your own answer for your major with the frame, phrases and key words given, then practise it with the same marks.</div>
@@ -376,9 +377,9 @@ canvas#cv{height:auto;background:var(--card);touch-action:pan-y}
       <li>Choose a chapter tab and read the chapter summary. Choose a question.</li>
       <li>If the question is about work, choose <b>Internship</b> or <b>Work experience</b>, whichever fits you. If you have neither yet, practise the internship version and later adapt it to a college project or volunteer role.</li>
       <li>Read "What the interviewer wants" and the speaking focus.</li>
-      <li>Shadow: press Listen and follow the words. Press Listen again and speak along with the voice, one beat behind. With headphones on, press <b>Shadow with the model</b> to see how far behind the model you are. Each shadowing recording is saved and sent with your work.</li>
+      <li>Shadow: press Listen and follow the words. Then press <b>Listen and record (shadow)</b> and speak along with the voice in a clear voice, one beat behind; headphones are best. You see how far behind the model you are. Each shadowing recording is saved and sent with your work.</li>
       <li>Press Speak, say the line on your own, then press Stop. Green words matched. Red words need another listen.</li>
-      <li>Press <b>Record and rate my voice</b>, say the line, then press Stop. Study the tone of each group, your rises, your pauses and the numbered moments to practise. Press <b>Model, then me</b> to hear the model and then yourself at the same moment, then press <b>Shadow drill</b>: with headphones on, you speak along with the model on that tone group, and the station records and checks each try, up to five times, until you get it right. Every try is saved under My saved recordings.</li>
+      <li>Press <b>Record and rate my voice</b>, say the line, then press Stop. Study the tone of each group, your rises, your pauses and the numbered moments to practise. Press <b>Model, then me</b> to hear the model and then yourself at the same moment, then press <b>Shadow drill</b> and <b>Start try 1</b>: with headphones on, you speak along with the model on that tone group while a red Recording box and a green microphone bar show that you are being recorded. Each try is checked and saved; you start each new try yourself, up to five tries, until you get it right. Every try is saved under My saved recordings.</li>
       <li>Move through all the lines with Next. Use Short chunks if a line is long.</li>
       <li>Go to Rehearse and retell. Say the whole answer three times with less help each round, and record each round.</li>
       <li>Retell the answer to a partner, write a two-sentence summary, then answer with your own experience.</li>
@@ -483,13 +484,14 @@ canvas#cv{height:auto;background:var(--card);touch-action:pan-y}
     <div class="tip" id="tip"></div>
     <div class="btns">
       <button class="btn primary" id="listen">Listen</button>
+      <button class="btn primary" id="shadowbtn">Listen and record (shadow)</button>
       <button class="btn" id="mic">Speak</button>
       <button class="btn" id="prev">Back</button>
       <button class="btn" id="next">Next</button>
     </div>
-    <div class="btns" style="margin-top:10px"><button class="btn primary" id="ratebtn">Record and rate my voice</button><button class="btn" id="shadowbtn">Shadow with the model (headphones)</button><button class="btn hidden" id="rec" aria-hidden="true">Record only (no rating)</button><button class="btn" id="gotoown">Type my own response</button><button class="btn" id="propbtn">Propose marks from the model voice</button></div>
+    <div class="btns" style="margin-top:10px"><button class="btn primary" id="ratebtn">Record and rate my voice</button><button class="btn hidden" id="rec" aria-hidden="true">Record only (no rating)</button><button class="btn" id="gotoown">Type my own response</button><button class="btn" id="propbtn">Propose marks from the model voice</button></div>
     <div id="propbox" class="card hidden" style="margin-top:10px"></div>
-    <p class="small" style="margin:6px 0 0">Press Record and rate my voice, say the line (or chunk) on your own, then press Stop. You will see the tone of each group, your rises, your pauses, your sound wave and pitch, the moments to practise with drills, fluency notes and advice. For Shadow with the model, put on headphones, press the button and speak along with the voice; the station measures how far behind the model you are. Every shadowing recording is saved under My saved recordings and sent with your work.</p>
+    <p class="small" style="margin:6px 0 0">Press Record and rate my voice, say the line (or chunk) on your own, then press Stop. You will see the tone of each group, your rises, your pauses, your sound wave and pitch, the moments to practise with drills, fluency notes and advice. For Listen and record (shadow), put on headphones if you have them, press the button and speak along with the voice in a clear voice; your voice is recorded while the model plays, and the station measures how far behind the model you are. Every shadowing recording is saved under My saved recordings and sent with your work.</p>
     <div id="shadowres" class="hidden"></div>
     <div id="pracslot">
     <div id="recbox" class="hidden">
@@ -2770,31 +2772,60 @@ function onsetOf(y){
   if(!P.ok)return null;
   return {on:P.first*P.hop/16000,off:P.last*P.hop/16000};
 }
-function shadowRecord(text){
-  return navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+/* lift a quiet shadowing recording to a normal level, so soft speaking is still heard */
+function boostQuiet(y){
+  var p=0,i;for(i=0;i<y.length;i++){var v=Math.abs(y[i]);if(v>p)p=v}
+  if(p<0.0005||p>=0.3)return y;
+  var g=Math.min(60,0.3/p),z=new Float32Array(y.length);for(i=0;i<y.length;i++)z[i]=y[i]*g;return z;
+}
+/* live microphone level, so the student can see that the microphone hears them */
+function micMeter(stream,onLevel){
+  var AC=window.AudioContext||window.webkitAudioContext,ctx=null,raf=0,peak=0,live=true;
+  try{ctx=new AC();var src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=1024;src.connect(an);
+    var buf=new Float32Array(an.fftSize);
+    (function tick(){if(!live)return;an.getFloatTimeDomainData(buf);var s=0;for(var i=0;i<buf.length;i++)s+=buf[i]*buf[i];var r=Math.sqrt(s/buf.length);if(r>peak)peak=r;if(onLevel)onLevel(r);raf=requestAnimationFrame(tick)})();
+  }catch(x){}
+  return {peak:function(){return peak},stop:function(){live=false;try{cancelAnimationFrame(raf)}catch(x){}try{ctx&&ctx.close()}catch(x){}}};
+}
+function recPanel(box){
+  var p=el("div","recpanel");
+  var lab=el("div","reclab","Get ready...");
+  var bar=el("div","recbar"),fill=el("div","recfill");bar.appendChild(fill);
+  var hint=el("div","small","The green bar moves when the microphone hears you.");
+  p.appendChild(lab);p.appendChild(bar);p.appendChild(hint);box.appendChild(p);
+  return {el:p,set:function(t,on){lab.textContent=t;p.classList.toggle("on",!!on)},level:function(r){fill.style.width=Math.min(100,Math.round(Math.sqrt(r)*260))+"%"},remove:function(){if(p.parentNode)p.parentNode.removeChild(p)}};
+}
+function shadowRecord(text,opt){
+  opt=opt||{};
+  var cons={audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:true}};
+  return navigator.mediaDevices.getUserMedia(cons).catch(function(){return navigator.mediaDevices.getUserMedia({audio:true})}).then(function(stream){
     return new Promise(function(res,rej){
-      var chunks=[],mr=new MediaRecorder(stream),t0=0,ts=0,te=0,stopped=false;
+      var chunks=[],mr=new MediaRecorder(stream),t0=0,ts=0,te=0,stopped=false,mt=micMeter(stream,opt.onLevel),words=String(text).split(/\s+/).length;
       mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
       mr.onstart=function(){t0=performance.now()};
       shadowRecord.stop=function(){stopped=true;try{if(tts)tts.stop()}catch(x){}try{mr.stop()}catch(x){}};
       mr.onstop=function(){
-        shadowRecord.stop=null;stream.getTracks().forEach(function(t){t.stop()});
+        shadowRecord.stop=null;var pk=mt.peak();mt.stop();stream.getTracks().forEach(function(t){t.stop()});
+        if(opt.onPhase)opt.onPhase("done");
         new Blob(chunks,{type:mr.mimeType||"audio/webm"}).arrayBuffer().then(decode).then(function(buf){
-          var y=toMono16(buf),o=onsetOf(y),mStart=(ts-t0)/1000,mEnd=te?(te-t0)/1000:null;
-          res({y:y,o:o,stopped:stopped,lag:o?Math.round((o.on-mStart)*1000):null,endLag:(o&&mEnd)?o.off-mEnd:null});
+          var y=boostQuiet(toMono16(buf)),o=onsetOf(y),mStart=(ts-t0)/1000,mEnd=te?(te-t0)/1000:null;
+          res({y:y,o:o,stopped:stopped,micPeak:pk,lag:o?Math.round((o.on-mStart)*1000):null,endLag:(o&&mEnd)?o.off-mEnd:null});
         }).catch(rej);
       };
       mr.start();
+      if(opt.onPhase)opt.onPhase("ready");
       setTimeout(function(){
         if(stopped)return;
+        if(opt.onPhase)opt.onPhase("model");
         window.__ttsOn=0;ts=performance.now();
-        tts.speak(text,{rate:rateV()}).then(function(){te=performance.now();if(window.__ttsOn&&window.__ttsOn>ts)ts=window.__ttsOn;setTimeout(function(){try{mr.stop()}catch(x){}},Math.max(1500,(text.split(/\s+/).length*120)))});
-      },500);
+        tts.speak(text,{rate:rateV()}).then(function(){te=performance.now();if(window.__ttsOn&&window.__ttsOn>ts)ts=window.__ttsOn;if(stopped)return;if(opt.onPhase)opt.onPhase("tail");setTimeout(function(){try{mr.stop()}catch(x){}},Math.max(opt.tail||1500,words*(opt.tail?250:120)))});
+      },opt.lead||500);
     });
   });
 }
+function micSilentText(){return "The microphone heard almost nothing during this recording. Check that the right microphone is chosen in Chrome (the camera or microphone icon in the address bar), that it is not muted, and speak out loud along with the model. If you are not using headphones, use them: some laptops turn the microphone down while the speakers are playing."}
 function lagText(lag){
-  if(lag==null)return "I could not hear your voice. Speak along with the model a little louder.";
+  if(lag==null)return "I could not hear your voice clearly in this recording. Speak along with the model in a clear voice, close to the microphone, and check that the right microphone is chosen for this page. The recording is still saved.";
   if(lag<120)return "Your voice was picked up only "+Math.max(0,lag)+" ms after the model started. The microphone has probably recorded the model voice from the speakers. Please put on headphones and try again.";
   return "You started about "+lag+" ms after the model. "+(lag<=450?"That is very close shadowing: exceptionally good shadowers follow about one syllable, around 300 ms, behind.":lag<=900?"That is a typical shadowing delay: most people shadow 500 to 800 ms behind the speaker.":"That is quite far behind. Listen once more, then try to start as soon as you hear the first word.");
 }
@@ -2806,15 +2837,16 @@ function shadowToneMatch(y,text){
 }
 $("shadowbtn").onclick=function(){
   if(shSt.on){if(shadowRecord.stop)shadowRecord.stop();return}
-  if((recSt&&recSt.on)||st.rating||st.listening||drillSt.on)return;
+  if((recSt&&recSt.on)||st.rating||st.listening||drillSt.busy)return;
   if(needId()||!canRec())return;
   if(tts)tts.stop();
   var btn=this,box=$("shadowres"),text=unitText();
-  box.classList.remove("hidden");box.textContent="";box.appendChild(el("p","small","Get ready: speak along with the model voice, a moment behind it."));
+  box.classList.remove("hidden");box.textContent="";box.appendChild(el("p","small","The model voice starts in a moment: speak along with it in a clear voice, a little behind it. Press Stop shadowing to finish early."));
+  var rp=recPanel(box);
   shSt.on=true;btn.textContent="Stop shadowing";
-  shadowRecord(text).then(function(r){
-    shSt.on=false;btn.textContent="Shadow with the model (headphones)";box.textContent="";
-    if(!r.o){box.appendChild(el("p",null,lagText(null)));return}
+  shadowRecord(text,{onLevel:rp.level,onPhase:function(ph){rp.set(ph==="ready"?"\u25CF Recording. Get ready: the model starts now...":ph==="model"?"\u25CF Recording. Speak along with the model now.":ph==="tail"?"\u25CF Recording. Finish your sentence.":"Checking your recording...",ph!=="done")}}).then(function(r){
+    shSt.on=false;btn.textContent="Listen and record (shadow)";box.textContent="";
+    if(!r.o){box.appendChild(el("p",null,r.micPeak!=null&&r.micPeak<0.004?micSilentText():lagText(null)));var tk0=keepClip(r.y,"shadow",text,"Shadowing with the model. Voice not clearly heard.",null);var au0=document.createElement("audio");au0.controls=true;au0.style.width="100%";au0.src=tk0.url;box.appendChild(au0);box.appendChild(el("p","small","Saved as "+tk0.name+" under My saved recordings"+(autoOk()?" and sent to your teacher.":". It will be sent when you press Submit.")+" Play it back to hear what the microphone picked up."));return}
     var tm=shadowToneMatch(r.y,text);
     box.appendChild(el("p",null,lagText(r.lag)));
     if(r.endLag!=null&&r.lag>=120)box.appendChild(el("p","small","You finished about "+Math.abs(r.endLag).toFixed(1)+" s "+(r.endLag>=0?"after":"before")+" the model."+(r.endLag>1.5?" Try to keep up with the model's pace, not just its start.":"")));
@@ -2825,7 +2857,7 @@ $("shadowbtn").onclick=function(){
     box.appendChild(el("p","small","This recording is saved as "+tk.name+" under My saved recordings"+(autoOk()?" and sent to your teacher.":". It will be sent when you press Submit.")));
     if(r.lag>=120){var all=load("iv_shadow",{}),k=qKey()+"-L"+(st.line+1);(all[k]=all[k]||[]).push(r.lag);all[k]=all[k].slice(-10);store("iv_shadow",all)}
   }).catch(function(err){
-    shSt.on=false;btn.textContent="Shadow with the model (headphones)";box.textContent="";
+    shSt.on=false;btn.textContent="Listen and record (shadow)";box.textContent="";
     box.appendChild(el("p","small",(window.claude&&window.claude.use)?"Recording does not work inside this preview window. Open the station in Google Chrome to shadow with the model.":"The microphone could not start ("+(err&&err.name?err.name:"unknown")+"). Allow microphone access for this page and try again."));
   });
 };
@@ -3265,37 +3297,44 @@ function keepClip(y,kind,text,note,lag){
   return tk;
 }
 function drillLoop(e,box,fallback,btn){
-  if(drillSt.on){drillSt.stop=true;if(shadowRecord.stop)shadowRecord.stop();if(tts)tts.stop();return}
+  if(drillSt.on){drillSt.stop=true;if(drillSt.busy){if(shadowRecord.stop)shadowRecord.stop();if(tts)tts.stop()}else if(drillSt.done)drillSt.done("Drill ended.");return}
   if((recSt&&recSt.on)||st.rating||shSt.on)return;
   if(needId())return;
   if(!(navigator.mediaDevices&&window.MediaRecorder)){box.textContent="This browser cannot record. Please use Google Chrome.";return}
   var text=e.utext||fallback;if(!text)return;
-  drillSt={on:true,stop:false};btn.textContent="Stop the drill";
+  drillSt={on:true,stop:false,busy:false};btn.textContent="End the drill";
   box.textContent="";box.className="drillbox";
   var head=el("div","full");paint(head,stripTG(annotate(text)),null);box.appendChild(head);
-  box.appendChild(el("div","small","Put on headphones. The model says this tone group and you speak along with it, a moment behind, like an echo. Each try is recorded, checked and saved under My saved recordings."));
-  var stat=el("div","small");box.appendChild(stat);
-  var log=el("ol","tkol");box.appendChild(log);
+  box.appendChild(el("div","small","How the drill works: put on headphones and press Start try 1. The recording starts and the model says this tone group. Speak along with it out loud, a moment behind, like an echo, with the same rise or fall. You have up to five tries; each one is recorded, checked and saved under My saved recordings. Press the next try when you are ready."));
   var tries=0,MAX=5,lags=[],rec={k:qKey(),line:st.line+1,g:plain(text),tries:0,ok:false,lags:[],date:today()};
+  var log=el("ol","tkol");box.appendChild(log);
+  var stat=el("div","small");box.appendChild(stat);
+  var area=el("div");box.appendChild(area);
+  var go=el("button","btn primary","Start try 1");go.type="button";box.appendChild(go);
   function save(){rec.tries=tries;rec.lags=lags;var all=load("iv_drill",{}),k=unitKey();(all[k]=all[k]||[]).push(rec);all[k]=all[k].slice(-20);store("iv_drill",all)}
-  function done(msg){drillSt.on=false;btn.textContent="Shadow drill: this tone group";stat.textContent=msg;if(tries)save()}
+  function done(msg){drillSt.on=false;drillSt.done=null;btn.textContent="Shadow drill: this tone group";stat.textContent=msg;go.classList.add("hidden");area.textContent="";if(tries)save()}
+  drillSt.done=done;
   function once(){
-    if(drillSt.stop){done("Drill stopped.");return}
-    tries++;stat.textContent="Try "+tries+" of "+MAX+": speak along with the model now.";
-    shadowRecord(text).then(function(r){
-      if(r.stopped&&drillSt.stop){tries--;done("Drill stopped.");return}
-      var j=drillJudge(e,shadowToneMatch(r.y,text).m),lagOk=r.lag!=null&&r.lag>=120,ok=j.ok&&lagOk;
+    if(drillSt.busy)return;
+    if(drillSt.stop){done("Drill ended.");return}
+    tries++;drillSt.busy=true;go.disabled=true;go.textContent="Recording try "+tries+"...";stat.textContent="";
+    area.textContent="";var rp=recPanel(area);
+    shadowRecord(text,{lead:1200,tail:2500,onLevel:rp.level,onPhase:function(ph){rp.set(ph==="ready"?"\u25CF Recording. Try "+tries+" of "+MAX+": get ready, the model starts now...":ph==="model"?"\u25CF Recording. Speak along with the model now.":ph==="tail"?"\u25CF Recording. Finish the tone group.":"Checking try "+tries+"...",ph!=="done")}}).then(function(r){
+      drillSt.busy=false;area.textContent="";go.disabled=false;
+      if(r.stopped&&drillSt.stop){tries--;done("Drill ended.");return}
+      var heard=!!r.o,j=heard?drillJudge(e,shadowToneMatch(r.y,text).m):{ok:false,msg:""},lagOk=r.lag!=null&&r.lag>=120,ok=j.ok&&lagOk;
       if(lagOk)lags.push(r.lag);
-      var lt=r.lag==null?"Your voice was not heard.":!lagOk?"The microphone picked up the model voice. Please use headphones.":"Delay "+r.lag+" ms.";
-      var msg=(ok?"✓ ":"✗ ")+"Try "+tries+": "+(lagOk?j.msg+" ":"")+lt;
+      var lt=!heard?(r.micPeak!=null&&r.micPeak<0.004?"The microphone heard nothing. Speak out loud along with the model, and check your microphone.":"Your voice was too quiet to check. Speak louder, closer to the microphone."):r.lag!=null&&r.lag<-150?"You started before the model. Wait until you hear the model, then speak along a moment behind it.":!lagOk?"The microphone picked up the model voice. Please use headphones.":"Delay "+r.lag+" ms.";
+      var msg=(ok?"\u2713 ":"\u2717 ")+"Try "+tries+": "+(lagOk?j.msg+" ":"")+lt;
       var tk=keepClip(r.y,"drill",text,"Shadow drill, try "+tries+" of "+MAX+". "+msg.slice(2),lagOk?r.lag:null);
       var li=el("li",ok?"dgood":"dbad",msg+" ");var au=document.createElement("audio");au.controls=true;au.src=tk.url;au.style.width="100%";li.appendChild(au);log.appendChild(li);
+      if(!heard&&r.micPeak!=null&&r.micPeak<0.004)stat.textContent=micSilentText();
       if(ok){rec.ok=true;done("Well done. You got it in "+tries+(tries===1?" try.":" tries.")+" Every try is saved under My saved recordings.");return}
       if(tries>=MAX){done("Five tries done. Listen to the model a few more times and come back to it later. Every try is saved under My saved recordings.");return}
-      setTimeout(once,1200);
-    }).catch(function(){done((window.claude&&window.claude.use)?"Recording does not work inside this preview window. Open the station in Google Chrome.":"The microphone could not start. Allow microphone access and try again.")});
+      go.textContent="Start try "+(tries+1)+" of "+MAX;
+    }).catch(function(){drillSt.busy=false;done((window.claude&&window.claude.use)?"Recording does not work inside this preview window. Open the station in Google Chrome.":"The microphone could not start. Allow microphone access and try again.")});
   }
-  once();
+  go.onclick=once;
 }
 function drillStats(){var a=load("iv_drill",{}),n=0,ok=0,t=0;Object.keys(a).forEach(function(k){a[k].forEach(function(r){n++;if(r.ok)ok++;t+=r.tries})});return {n:n,ok:ok,tries:t}}
 function shadowClips(){return mine().filter(function(t){return t.kind==="shadow"||t.kind==="drill"})}

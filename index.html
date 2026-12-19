@@ -1615,7 +1615,46 @@ if(!upOn()){$("upbtn").disabled=true;$("upmsg").textContent="Submitting is not s
 function b64(blob){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(String(fr.result).split(",")[1]||"")};fr.onerror=rej;fr.readAsDataURL(blob)})}
 function post(p){
   p.id=sidVal();p.org=orgVal();p.major=majorVal();p.consent=consentLine();p.studio="interview";p.station=/Presentation/.test(document.title)?"presentation":"interview";
-  return fetch(UPLOAD_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.error||"failed");return j});
+  return fetch(UPLOAD_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok)throw new Error(j&&j.error||"failed");
+    if(p.kind==="audio"&&p.filename){var tk=takes.filter(function(t){return t.name===p.filename})[0];if(tk)return postAnalysis(tk).then(function(){return j},function(){return j})}
+    return j;
+  });
+}
+/* a full analysis sheet for each recording, filed as a PDF beside the recording in the teacher's Drive */
+function escH(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function analysisHtml(tk){
+  var H=[],st=/Presentation/.test(document.title)?"Presentation Practice Station":"Interview Practice Station";
+  function p(t,cls){if(t)H.push("<p"+(cls?' class="'+cls+'"':"")+">"+escH(t)+"</p>")}
+  function list(title,arr,bold){if(!arr||!arr.length)return;H.push("<h3>"+escH(title)+"</h3><ul>");arr.forEach(function(x){H.push("<li"+(bold?' style="font-weight:bold"':"")+">"+escH(x)+"</li>")});H.push("</ul>")}
+  H.push("<h1>"+escH(st)+": recording analysis</h1>");
+  H.push('<table class="meta"><tr><td>Number ID</td><td>'+escH(sidVal())+'</td></tr><tr><td>Institution</td><td>'+escH(orgVal()||"(not entered)")+'</td></tr><tr><td>Major or branch</td><td>'+escH(majorVal()||"(not entered)")+'</td></tr><tr><td>Recording</td><td>'+escH(tk.name)+'</td></tr><tr><td>Type</td><td>'+(tk.kind==="shadow"?"Shadowing with the model":tk.kind==="drill"?"Shadow drill try":"Record and rate")+'</td></tr><tr><td>Recorded on</td><td>'+escH(tk.when||"")+'</td></tr>'+(tk.q?'<tr><td>Moment or question</td><td>'+escH(tk.q)+'</td></tr>':"")+'<tr><td>'+(tk.kind==="drill"?"Tone group":"Line")+'</td><td>'+escH(plain(tk.text||""))+'</td></tr>'+(tk.text?'<tr><td>Marked line</td><td>'+escH(tk.text)+'</td></tr>':"")+(tk.delay!=null?'<tr><td>Shadowing delay</td><td>'+escH(tk.delay)+' ms</td></tr>':"")+'</table>');
+  if(tk.panel){
+    p(tk.heard?"You said: "+tk.heard:"");
+    H.push(tk.panel);
+  }else if(tk.overall!=null){
+    H.push('<p class="score">Word clarity '+(tk.pron?tk.pron.score+"%":"not measured")+". Voice and tone "+(tk.mod&&tk.mod.ok?tk.mod.score+"%":"not measured")+". Overall "+tk.overall+"% ("+escH(bandOf(tk.overall))+").</p>");
+    p(tk.heard?"You said: "+tk.heard:"");
+    if(tk.curve)H.push('<p><img src="'+tk.curve+'" style="width:100%;max-width:700px"></p><p class="small">Pitch curve with seconds along the bottom. Shaded gaps are pauses; numbered circles mark the moments to practise.</p>');
+    p(tk.meas);
+    if(tk.flu)p("Fluency: "+fluText(tk.flu));
+    if(tk.mod&&tk.mod.events&&tk.mod.events.length){
+      H.push("<h3>Moments to practise</h3><ol>");
+      tk.mod.events.forEach(function(e,n){var t="";try{var li=momentItem(e,n,null,tk.text);[].slice.call(li.querySelectorAll("button,audio")).forEach(function(b){b.remove()});t=[].map.call(li.childNodes,function(c){return (c.textContent||"").trim()}).filter(Boolean).join(" ")}catch(x){t=(e.label||e.type||"")+(e.t!=null?" at "+e.t+" s":"")}H.push("<li>"+escH(t)+"</li>")});
+      H.push("</ol>");
+    }
+    if(tk.pron&&tk.pron.missed&&tk.pron.missed.length)p("Stressed words to practise: "+tk.pron.missed.join(", "));
+    list("Feedback",(tk.mod&&tk.mod.tips)||[]);
+    list("How to improve",tk.advice||[],true);
+  }else{
+    p(tk.heard?"You said: "+tk.heard:"");
+    p(tk.partial||"No rating for this recording.");
+  }
+  return '<html><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;font-size:11pt;color:#111}h1{font-size:16pt;color:#0f5c55}h3{font-size:12pt;color:#0f5c55;margin:12px 0 4px}table.meta{border-collapse:collapse;margin:6px 0 10px}table.meta td{border:1px solid #bbb;padding:3px 8px;vertical-align:top}table.meta td:first-child{font-weight:bold;width:150px}.score{font-weight:bold;font-size:12pt}.small{font-size:9pt;color:#555}li{margin-bottom:4px}table.tiles{border-collapse:collapse;margin:8px 0}table.tiles td{border:1px solid #bbb;padding:6px 14px;text-align:center}.tn{font-size:16pt;font-weight:bold;color:#0f5c55}.tl{font-weight:bold}.tb{font-size:9pt;color:#555}.tkh2{font-weight:bold;color:#0f5c55;font-size:11.5pt;margin:12px 0 4px}table.utab{border-collapse:collapse;margin:4px 0 8px}table.utab td,table.utab th{border:1px solid #bbb;padding:3px 6px;font-size:9.5pt;text-align:left}.bad{color:#b00020;font-weight:bold}.good{color:#0a7a3a;font-weight:bold}.tonic{font-weight:bold;text-decoration:underline}.tm{font-weight:bold}.drill{background:#eef6f5;border-left:3px solid #0f5c55;padding:4px 8px;margin:4px 0 8px}table.parts{border-collapse:collapse;margin:8px 0}table.parts td{padding:2px 8px;font-size:10pt}.bar{width:220px;border:1px solid #999}.bar div{height:0;border-top:9px solid #0f5c55}</style></head><body>'+H.join("")+'<p class="small">Generated by the station on '+escH(today())+'.</p></bo'+'dy></html>';
+}
+function postAnalysis(tk){
+  var q={kind:"analysis",filename:tk.name.replace(/\.[A-Za-z0-9]+$/,"")+"_analysis.pdf",html:analysisHtml(tk),id:sidVal(),org:orgVal(),major:majorVal(),consent:consentLine(),station:/Presentation/.test(document.title)?"presentation":"interview"};
+  return fetch(UPLOAD_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(q)}).then(function(r){return r.json()});
 }
 function autoOk(){
   if(!AUTO_SEND||!upOn()||sidVal().length<4)return false;
@@ -1729,7 +1768,7 @@ function showClip(blob,ext){
   recSt.take=tk;takes.push(tk);recSt.clips.push(tk);
   $("up_n").textContent=mine().filter(function(t){return !t.sent}).length;
   renderTakes();persistTake(tk);
-  if(typeof autoClip==="function")autoClip(tk);
+  if(typeof autoClip==="function"){if(tk.fresh){tk.autoLater=true;setTimeout(function(){if(tk.autoLater){tk.autoLater=false;autoClip(tk)}},90000)}else autoClip(tk)}
   $("player").src=recSt.url;
   $("recbox").classList.remove("hidden");
   $("recmsg").textContent="File name: "+recSt.name+". It is kept under My saved recordings on this device.";
@@ -1915,7 +1954,7 @@ function dbOpen(cb){
     rq.onerror=function(){cb(null)};
   }catch(x){cb(null)}
 }
-var TK_FIELDS=["id","sid","kind","delay","key","q","text","name","ext","blob","take","sent","saved","pron","mod","overall","advice","meas","msg","curve","heard","flu","partial","when"];
+var TK_FIELDS=["id","sid","kind","delay","panel","key","q","text","name","ext","blob","take","sent","saved","pron","mod","overall","advice","meas","msg","curve","heard","flu","partial","when"];
 function persistTake(tk){
   if(!tk.id)tk.id=Date.now()*1000+Math.floor(Math.random()*1000);
   dbOpen(function(db){
@@ -2997,12 +3036,34 @@ function finishRating(){
     try{tk.curve=(mod&&mod.ok)?$("cv").toDataURL("image/png"):""}catch(x){tk.curve=""}
     tk.heard=heardEl().textContent||"";
     renderTakes();persistTake(tk);
-    $("vrnote").textContent=partialMsg?"This take is saved under My saved recordings, further down this page, but it has no score.":"Your rating is saved under My saved recordings, further down this page.";
+    $("vrnote").textContent=partialMsg?"This take is saved under My saved recordings (the My recordings section), but it has no score.":"Your rating is saved under My saved recordings (the My recordings section).";
   }
   if(overall!=null)saveHist(unitText(),overall);
   if(tk)tk.flu=fluencyOf(mod,spoken,a.length);
   renderFluency(tk?tk.flu:fluencyOf(mod,spoken,a.length));
+  if(tk&&!partialMsg){try{tk.panel=vrSnapshot()}catch(x){}persistTake(tk)}
+  if(tk&&tk.autoLater){tk.autoLater=false;if(typeof autoClip==="function")autoClip(tk)}
   st.rmode="line";
+}
+/* a copy of the whole analysis panel exactly as the student sees it, for the teacher's PDF */
+function vrSnapshot(){
+  var H=[];
+  function img(c,w){try{return '<img src="'+c.toDataURL("image/jpeg",0.85)+'" style="width:100%;max-width:'+(w||680)+'px">'}catch(x){return ""}}
+  function clean(node){var c=node.cloneNode(true);[].slice.call(c.querySelectorAll("button,audio,canvas,.wvbar,.hidden")).forEach(function(b){b.remove()});[].slice.call(c.querySelectorAll("[id]")).forEach(function(b){b.removeAttribute("id")});c.removeAttribute("id");return c.innerHTML}
+  var tiles=[].slice.call(document.querySelectorAll("#tiles .tile"));
+  if(tiles.length){H.push('<table class="tiles"><tr>');tiles.forEach(function(t){var q=function(s){var e=t.querySelector(s);return e?escH(e.textContent):""};H.push('<td><div class="tn">'+q(".n")+'</div><div class="tl">'+q(".l")+'</div><div class="tb">'+q(".b")+'</div></td>')});H.push('</tr></table>')}
+  if($("unitbox").textContent.trim())H.push(clean($("unitbox")));
+  if($("stressbox").textContent.trim())H.push(clean($("stressbox")));
+  var wv=document.querySelector("#wvbox canvas");
+  if(wv){H.push('<div class="tkh2">Zoomable sound view</div>'+img(wv));var wn=document.querySelector("#wvbox .small");if(wn)H.push('<div class="small">'+escH(wn.textContent)+'</div>')}
+  if($("cv")&&$("cv").offsetParent!==null){H.push('<div class="tkh2">Your pitch over time</div>'+img($("cv")));if($("cvnote").textContent)H.push('<div class="small">'+escH($("cvnote").textContent)+'</div>')}
+  var rows=[].slice.call(document.querySelectorAll("#vrparts .prow"));
+  if(rows.length){H.push('<table class="parts">');rows.forEach(function(r){var l=r.querySelector(".pl"),v=r.querySelector(".pv"),i=r.querySelector(".bar i"),w=i?parseFloat(i.style.width)||0:0;H.push('<tr><td>'+escH(l?l.textContent:"")+'</td><td><div class="bar"><div style="width:'+Math.max(0,Math.min(100,w))+'%"></div></div></td><td>'+escH(v?v.textContent:"")+'</td></tr>')});H.push('</table>')}
+  if($("risebox").textContent.trim())H.push(clean($("risebox")));
+  if($("fluency").textContent.trim())H.push('<p>'+clean($("fluency"))+'</p>');
+  if(!$("moments").classList.contains("hidden")&&$("momlist").children.length)H.push('<div class="tkh2">Moments to practise, most important first</div><ol>'+clean($("momlist"))+'</ol>');
+  if($("vrtips").children.length)H.push('<div class="tkh2">Feedback and how to improve</div><ul>'+clean($("vrtips"))+'</ul>');
+  return H.join("");
 }
 /* AI mock interview (Chapter 13): rule-based adaptive practice interviewer, runs on this device */
 var aiS={on:false,n:0,q:"",kind:"",used:{},answers:[],asked:{}};
